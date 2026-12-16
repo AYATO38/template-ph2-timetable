@@ -27,7 +27,7 @@
         <div>
           <label for="title" class="block text-sm font-medium text-slate-700">授業名</label>
           <input id="title" type="text" name="title" required class="mt-1 w-full border border-slate-300 rounded px-3 py-2" value="{{ old('title', $entry->title) }}">
-          code src/resources/views/entries/create.blade.php@error('title')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
+          @error('title')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
         </div>
 
         <div>
