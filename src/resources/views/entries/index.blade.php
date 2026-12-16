@@ -33,6 +33,7 @@
                 <th class="px-4 py-2 font-medium whitespace-nowrap">時限</th>
                 <th class="px-4 py-2 font-medium whitespace-nowrap">授業名</th>
                 <th class="px-4 py-2 font-medium whitespace-nowrap">教室</th>
+                <th class="px-4 py-2 font-medium whitespace-nowrap">操作</th>
               </tr>
             </thead>
             <tbody>
@@ -43,6 +44,14 @@
                   <td class="px-4 py-2 whitespace-nowrap">{{ $entry->title }}</td>
                   {{-- 教室は空のこともあるので、そのときは「-」を出す --}}
                   <td class="px-4 py-2 whitespace-nowrap">{{ $entry->room ?? '-' }}</td>
+                                    <td class="px-4 py-2 whitespace-nowrap">
+                    <a href="/entries/{{ $entry->id }}/edit" class="text-blue-700 underline">編集</a>
+                    <form method="POST" action="/entries/{{ $entry->id }}" class="inline">
+                      @csrf
+                      @method('DELETE')
+                      <button type="submit" class="ml-2 text-red-600 underline">削除</button>
+                    </form>
+                  </td>
                 </tr>
               @endforeach
             </tbody>
