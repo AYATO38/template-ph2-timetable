@@ -8,9 +8,15 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
   <header class="bg-[#1f3a5f] text-white">
-    <div class="max-w-5xl mx-auto px-4 py-4">
-      <p class="text-xs tracking-widest text-blue-100">POSSE大学 学務ポータル</p>
-      <h1 class="mt-1 text-xl font-bold">わたしの時間割</h1>
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-end justify-between">
+      <div>
+        <p class="text-xs tracking-widest text-blue-100">POSSE大学 学務ポータル</p>
+        <h1 class="mt-1 text-xl font-bold">{{ auth()->user()->name }}さんの時間割</h1>
+      </div>
+      <form method="POST" action="/logout">
+        @csrf
+        <button type="submit" class="text-sm text-blue-100 underline">ログアウト</button>
+      </form>
     </div>
   </header>
 

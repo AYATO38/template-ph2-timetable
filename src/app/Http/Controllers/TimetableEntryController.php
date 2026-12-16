@@ -16,10 +16,11 @@ class TimetableEntryController extends Controller
         5 => '金',
     ];
 
-    public function index()
+    public function index(Request $request)
     {
         $entries = TimetableEntry::with('course')
             ->join('courses', 'timetable_entries.course_id', '=', 'courses.id')
+            ->where('timetable_entries.user_id', $request->user()->id)
             ->orderBy('courses.day')
             ->orderBy('courses.period')
             ->select('timetable_entries.*')
@@ -58,6 +59,7 @@ class TimetableEntryController extends Controller
         $exists = TimetableEntry::join('courses', 'timetable_entries.course_id', '=', 'courses.id')
             ->where('courses.day', $course->day)
             ->where('courses.period', $course->period)
+            ->where('timetable_entries.user_id', $request->user()->id)
             ->exists();
         if ($exists) {
             return back()
@@ -65,7 +67,8 @@ class TimetableEntryController extends Controller
                 ->withInput();
         }
 
-        TimetableEntry::create(['course_id' => $course->id]);
+        // ログインしている人の時間割として保存する（user_id はフォームから受け取らない）
+        $request->user()->entries()->create(['course_id' => $course->id]);
 
         return redirect('/entries');
     }
