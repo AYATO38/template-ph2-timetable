@@ -8,9 +8,15 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
   <header class="bg-[#1f3a5f] text-white">
-    <div class="max-w-5xl mx-auto px-4 py-4">
-      <p class="text-xs tracking-widest text-blue-100">POSSE大学 学務ポータル</p>
-      <h1 class="mt-1 text-xl font-bold">わたしの時間割</h1>
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-end justify-between">
+      <div>
+        <p class="text-xs tracking-widest text-blue-100">POSSE大学 学務ポータル</p>
+        <h1 class="mt-1 text-xl font-bold">{{ auth()->user()->name }}さんの時間割</h1>
+      </div>
+      <form method="POST" action="/logout">
+        @csrf
+        <button type="submit" class="text-sm text-blue-100 underline">ログアウト</button>
+      </form>
     </div>
   </header>
 
@@ -32,6 +38,7 @@
                 <th class="px-4 py-2 font-medium whitespace-nowrap">曜日</th>
                 <th class="px-4 py-2 font-medium whitespace-nowrap">時限</th>
                 <th class="px-4 py-2 font-medium whitespace-nowrap">授業名</th>
+                <th class="px-4 py-2 font-medium whitespace-nowrap">担当教員</th>
                 <th class="px-4 py-2 font-medium whitespace-nowrap">教室</th>
                 <th class="px-4 py-2 font-medium whitespace-nowrap">操作</th>
               </tr>
@@ -39,13 +46,12 @@
             <tbody>
               @foreach ($entries as $entry)
                 <tr class="border-t border-slate-200">
-                  <td class="px-4 py-2 whitespace-nowrap">{{ $dayNames[$entry->day] }}</td>
-                  <td class="px-4 py-2 whitespace-nowrap">{{ $entry->period }}</td>
-                  <td class="px-4 py-2 whitespace-nowrap">{{ $entry->title }}</td>
-                  {{-- 教室は空のこともあるので、そのときは「-」を出す --}}
-                  <td class="px-4 py-2 whitespace-nowrap">{{ $entry->room ?? '-' }}</td>
-                                    <td class="px-4 py-2 whitespace-nowrap">
-                    <a href="/entries/{{ $entry->id }}/edit" class="text-blue-700 underline">編集</a>
+                  <td class="px-4 py-2 whitespace-nowrap">{{ $dayNames[$entry->course->day] }}</td>
+                  <td class="px-4 py-2 whitespace-nowrap">{{ $entry->course->period }}</td>
+                  <td class="px-4 py-2 whitespace-nowrap">{{ $entry->course->name }}</td>
+                  <td class="px-4 py-2 whitespace-nowrap">{{ $entry->course->teacher ?? '-' }}</td>
+                  <td class="px-4 py-2 whitespace-nowrap">{{ $entry->course->room }}</td>
+                  <td class="px-4 py-2 whitespace-nowrap">
                     <form method="POST" action="/entries/{{ $entry->id }}" class="inline">
                       @csrf
                       @method('DELETE')
