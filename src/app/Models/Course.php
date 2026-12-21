@@ -15,4 +15,10 @@ class Course extends Model
     {
         return $this->hasMany(TimetableEntry::class);
     }
+
+    // この授業についたレビュー（1つの授業に、レビューがいくつもぶら下がる）
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
 }

@@ -15,6 +15,11 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-4 py-6">
+        {{-- 授業名・担当教員名で探すフォーム（GET なので、URL が /courses?q=... になる） --}}
+    <form method="GET" action="/courses" class="mb-4 flex gap-2">
+      <input type="text" name="q" value="{{ $q }}" placeholder="授業名・担当教員名" class="flex-1 border border-slate-300 rounded px-3 py-2 text-sm">
+      <button type="submit" class="bg-[#1f3a5f] text-white text-sm rounded px-4 py-2">検索</button>
+    </form>
     {{-- 登録できなかったとき（同じ曜日・時限に授業がある など）のメッセージ --}}
     @error('course_id')
       <p class="mb-4 bg-red-50 border border-red-200 text-red-700 text-sm rounded px-4 py-3">{{ $message }}</p>
@@ -38,7 +43,9 @@
               <tr class="border-t border-slate-200">
                 <td class="px-4 py-2 whitespace-nowrap">{{ $dayNames[$course->day] }}</td>
                 <td class="px-4 py-2 whitespace-nowrap">{{ $course->period }}</td>
-                <td class="px-4 py-2 whitespace-nowrap">{{ $course->name }}</td>
+                <td class="px-4 py-2 whitespace-nowrap">
+                  <a href="/courses/{{ $course->id }}" class="text-[#1f3a5f] underline">{{ $course->name }}</a>
+                </td>
                 <td class="px-4 py-2 whitespace-nowrap">{{ $course->teacher ?? '-' }}</td>
                 <td class="px-4 py-2 whitespace-nowrap">{{ $course->room }}</td>
                 <td class="px-4 py-2 whitespace-nowrap">

@@ -5,6 +5,7 @@ use App\Http\Controllers\TimetableController;
 use App\Http\Controllers\TimetableEntryController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ReviewController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -32,4 +33,9 @@ Route::middleware('auth')->group(function () {
 
     // 大学のすべての授業の一覧（ここから時間割に登録できる）
     Route::get('/courses', [CourseController::class, 'index']);
+
+    // 授業の詳細（レビューの一覧と投稿フォーム）と、レビューの送信先
+    Route::get('/courses/{course}', [CourseController::class, 'show']);
+    Route::post('/courses/{course}/reviews', [ReviewController::class, 'store']);
+    Route::delete('/reviews/{review}', [ReviewController::class, 'destroy']);
 });

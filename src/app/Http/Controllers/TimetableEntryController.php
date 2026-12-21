@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Models\TimetableEntry;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class TimetableEntryController extends Controller
 {
@@ -77,8 +78,9 @@ class TimetableEntryController extends Controller
     public function destroy($id)
     {
         $entry = TimetableEntry::findOrFail($id);
+        // 他人の時間割なら、ここで 403 Forbidden にして止める
+        Gate::authorize('delete', $entry);
         $entry->delete();
-
         return redirect('/entries');
     }
 }
