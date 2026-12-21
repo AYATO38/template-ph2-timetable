@@ -79,7 +79,7 @@ docker compose exec app php artisan key:generate
 docker compose exec app php artisan migrate
 ```
 
-ブラウザで http://localhost:8080 を開き、Laravel の初期ページが出れば準備完了です。
+ブラウザで http://localhost:8080/login を開き、ログイン画面が出れば準備完了です。clone したばかりの環境ではユーザーがいないので、http://localhost:8080/register でユーザー登録してから使い始めてください。
 
 - db コンテナは初回起動時に `courses` テーブル（30件）と `rooms` テーブル（13件）を作ります。中身は `docker compose exec db psql -U posse -d timetable -c 'SELECT COUNT(*) FROM courses;'` で確かめられます。
 - PostgreSQL の接続情報は、データベース名 `timetable`、ユーザー `posse`、パスワード `password`、ポート `5432` です。

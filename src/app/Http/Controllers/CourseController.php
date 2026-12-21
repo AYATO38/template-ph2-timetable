@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use Illuminate\Http\Request;
 
 class CourseController extends Controller
 {
@@ -16,10 +17,14 @@ class CourseController extends Controller
     ];
 
     // すべての授業を、曜日順・時限順に一覧で表示する
-    public function index()
+    public function index(Request $request)
     {
         // with('entries') で、時間割の行もまとめて取ってくる（授業ごとに問い合わせないため）
-        $courses = Course::with('entries')
+        // 時間割の行は、ログインしている人のものだけを取ってくる
+        $userId = $request->user()->id;
+        $courses = Course::with(['entries' => function ($query) use ($userId) {
+            $query->where('user_id', $userId);
+        }])
             ->orderBy('day')
             ->orderBy('period')
             ->get();
