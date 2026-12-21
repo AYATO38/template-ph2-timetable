@@ -53,4 +53,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(TimetableEntry::class);
     }
+
+    // このユーザーが書いたレビュー（1人に、レビューがいくつもぶら下がる）
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
 }
