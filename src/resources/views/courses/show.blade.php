@@ -28,7 +28,31 @@
         <dd>{{ $course->room }}</dd>
         <dt class="text-slate-500">単位</dt>
         <dd>{{ $course->credits }}</dd>
+                <dt class="text-slate-500">タグ</dt>
+        <dd>
+          @forelse ($course->tags as $tag)
+            <a href="/courses?tag={{ $tag->id }}" class="inline-block mr-1 bg-blue-50 text-[#1f3a5f] text-xs rounded px-2 py-0.5">{{ $tag->name }}</a>
+          @empty
+            <span class="text-slate-400">なし</span>
+          @endforelse
+        </dd>
       </dl>
+    </section>
+
+    {{-- この授業を時間割に登録している学生（名前だけを出す。メールアドレスなどは出さない） --}}
+    <section class="bg-white border border-slate-200 rounded-lg">
+      <h2 class="px-5 pt-4 pb-3 border-b border-slate-200 text-base font-bold">
+        受講者 <span class="text-sm font-normal text-slate-500">{{ $students->count() }}人</span>
+      </h2>
+      @if ($students->isEmpty())
+        <p class="px-5 py-6 text-sm text-slate-500">まだこの授業を登録している学生はいません。</p>
+      @else
+        <ul class="px-5 py-4 flex flex-wrap gap-2 text-sm">
+          @foreach ($students as $student)
+            <li class="bg-slate-100 rounded px-3 py-1">{{ $student->name }}</li>
+          @endforeach
+        </ul>
+      @endif
     </section>
 
     {{-- レビューを書くフォーム --}}

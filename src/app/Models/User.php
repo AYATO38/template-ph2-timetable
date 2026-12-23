@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class User extends Authenticatable
 {
@@ -58,5 +59,21 @@ class User extends Authenticatable
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);
+    }
+
+    // このユーザーが時間割に登録している授業（1人が、いくつもの授業を登録する）
+    // Course の students() と同じ中間テーブルを、反対の向きからたどる
+    // 3番目は「このユーザー」を指す列、4番目は「相手の授業」を指す列
+    public function courses(): BelongsToMany
+    {
+        return $this->belongsToMany(Course::class, 'timetable_entries', 'user_id', 'course_id')
+            ->withTimestamps();
+    }
+
+    // このユーザーが「気になる」に入れている授業
+    public function favoriteCourses(): BelongsToMany
+    {
+        return $this->belongsToMany(Course::class, 'favorites')
+            ->withTimestamps();
     }
 }
