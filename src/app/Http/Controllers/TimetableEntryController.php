@@ -19,7 +19,10 @@ class TimetableEntryController extends Controller
 
     public function index(Request $request)
     {
-        $entries = TimetableEntry::with('course')
+        // 授業もまとめて取ってくる。そのとき、授業ごとの受講者数も一緒に数える → $entry->course->students_count
+        $entries = TimetableEntry::with(['course' => function ($query) {
+            $query->withCount('students');
+        }])
             ->join('courses', 'timetable_entries.course_id', '=', 'courses.id')
             ->where('timetable_entries.user_id', $request->user()->id)
             ->orderBy('courses.day')
@@ -49,7 +52,7 @@ class TimetableEntryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'course_id' => 'required|exists:courses,id',
+            'course_id' => 'required|integer|exists:courses,id',
         ], [
             'course_id.required' => '授業を一覧から選んでください',
             'course_id.exists' => '授業を一覧から選んでください',

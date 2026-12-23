@@ -6,6 +6,7 @@ use App\Http\Controllers\TimetableEntryController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\FavoriteController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -38,4 +39,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/courses/{course}', [CourseController::class, 'show']);
     Route::post('/courses/{course}/reviews', [ReviewController::class, 'store']);
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy']);
+
+    // 授業を「気になる」に入れる・外す
+    Route::post('/courses/{course}/favorite', [FavoriteController::class, 'store']);
+    Route::delete('/courses/{course}/favorite', [FavoriteController::class, 'destroy']);
 });
